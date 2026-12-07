@@ -37,6 +37,16 @@ namespace Gurux.AMI.SMTP;
 /// <summary>Registers SMTP email delivery, configuration views and the test email endpoint in AMI.</summary>
 public sealed class GXSmtpModule : GXAmiModuleBase
 {
+
+    /// <summary>Loads and caches the SVG asset embedded from the module's assets directory.</summary>
+    private static readonly Lazy<string> _icon = new(() =>
+    {
+        using var stream = typeof(GXSmtpModule).Assembly.GetManifestResourceStream("Gurux.AMI.SMTP.assets.Smtp.svg")
+            ?? throw new System.Resources.MissingManifestResourceException();
+        using var reader = new System.IO.StreamReader(stream);
+        return reader.ReadToEnd();
+    });
+
     /// <summary>Gets the module identifier used by the catalog and extension endpoints.</summary>
     public override string Id => "Gurux.AMI.SMTP";
 
@@ -44,7 +54,7 @@ public sealed class GXSmtpModule : GXAmiModuleBase
     public override string Name => "Smtp";
 
     /// <summary>Gets the icon resource displayed for the module.</summary>
-    public override string Icon => Properties.Resources.SmtpIcon;
+    public override string Icon => _icon.Value;
 
     /// <summary>Gets the localized description of the module.</summary>
     public override string Description => Properties.Resources.SmtpTitle;
