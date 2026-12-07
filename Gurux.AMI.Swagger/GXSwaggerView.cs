@@ -26,10 +26,11 @@
 // --------------------------------------------------------------------------
 
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Rendering;
 
 namespace Gurux.AMI.Swagger;
 
-/// <summary>Opens the module's Swagger UI using a full page navigation.</summary>
+/// <summary>Displays a link that opens the module's Swagger UI in a new browser tab.</summary>
 public sealed class GXSwaggerView : ComponentBase
 {
     /// <summary>Browser navigation supplied by the UI host.</summary>
@@ -37,11 +38,14 @@ public sealed class GXSwaggerView : ComponentBase
     public NavigationManager Navigation { get; set; } = default!;
 
     /// <inheritdoc />
-    protected override void OnAfterRender(bool firstRender)
+    protected override void BuildRenderTree(RenderTreeBuilder builder)
     {
-        if (firstRender)
-        {
-            Navigation.NavigateTo("/swagger", forceLoad: true);
-        }
+        builder.OpenElement(0, "a");
+        builder.AddAttribute(1, "href", "/swagger");
+        builder.AddAttribute(2, "target", "_blank");
+        builder.AddAttribute(3, "rel", "noopener noreferrer");
+        builder.AddContent(4, Properties.Resources.ResourceManager.GetString(
+            "OpenDocumentationInNewTab", System.Globalization.CultureInfo.CurrentUICulture));
+        builder.CloseElement();
     }
 }

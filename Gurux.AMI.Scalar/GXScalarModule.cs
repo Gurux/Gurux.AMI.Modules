@@ -37,17 +37,30 @@ namespace Gurux.AMI.Scalar;
 /// <summary>Provides Scalar using the document owned by the OpenApi module.</summary>
 public sealed class GXScalarModule : GXAmiModuleBase
 {
+
+    /// <summary>Loads and caches the SVG asset embedded from the module's assets directory.</summary>
+    private static readonly Lazy<string> _icon = new(() =>
+    {
+        using var stream = typeof(GXScalarModule).Assembly.GetManifestResourceStream("Gurux.AMI.Scalar.assets.Scalar.svg")
+            ?? throw new System.Resources.MissingManifestResourceException();
+        using var reader = new System.IO.StreamReader(stream);
+        return reader.ReadToEnd();
+    });
+
     /// <inheritdoc />
     public override string Id => "Gurux.AMI.Scalar";
+
     /// <inheritdoc />
     public override string Name => global::Gurux.AMI.Scalar.Properties.Resources.Scalar;
+
     /// <inheritdoc />
     public override string Description => global::Gurux.AMI.Scalar.Properties.Resources.InteractiveScalarAPIDocumentation;
+
     /// <inheritdoc />
     public override IReadOnlyList<AmiModuleDependency> Dependencies => [new(AmiModuleDependencyKind.Module, "Gurux.AMI.OpenApi")];
 
     /// <inheritdoc />
-    public override string Icon => Properties.Resources.ScalarIcon;
+    public override string Icon => _icon.Value;
 
     /// <inheritdoc />
     public override void Configure(AmiModuleBuilder builder)

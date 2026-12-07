@@ -10,18 +10,18 @@
       },
       "Gurux.UI.Components": {
         "type": "Direct",
-        "requested": "[4.0.2611.1801, )",
-        "resolved": "4.0.2611.1801",
-        "contentHash": "z/TrLdarvuuLsr+S14FS7QM+hw7IEcfMgWWyby3bMVetxec5BR1b/t/a4+J8AwKYXvJA18023I6VQjddoxmMmQ==",
+        "requested": "[4.0.2612.701, )",
+        "resolved": "4.0.2612.701",
+        "contentHash": "+Z1O0avc2s8ueZsgLrCZA3wVYVEgSghSxr1ip5uCAsdjdWhgGV+R97bR7gRCleCSob0JNFr8Gw5Ckq1eFA8tug==",
         "dependencies": {
           "System.ServiceModel.Syndication": "11.0.0"
         }
       },
       "Scalar.AspNetCore": {
         "type": "Direct",
-        "requested": "[3.0.2, )",
-        "resolved": "3.0.2",
-        "contentHash": "KRhMircgczP/Pf0irR3Z9vs6psmaq8fxWXFCZLFr8RUe76lABeks4l31FGf84SXvbaGcE+kNFsA4AjFekY3aWA=="
+        "requested": "[3.4.3, )",
+        "resolved": "3.4.3",
+        "contentHash": "W5RMEh/lRMaxhR3TYccxcH0yLNnKwQGF9q8ijB2DDVH/iv5vfjPSo777RUyhnHgCks6SE/li/iXX5ubezlqJ9Q=="
       },
       "System.ServiceModel.Syndication": {
         "type": "Transitive",

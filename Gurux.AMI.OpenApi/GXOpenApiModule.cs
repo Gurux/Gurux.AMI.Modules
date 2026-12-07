@@ -36,15 +36,28 @@ namespace Gurux.AMI.OpenApi;
 /// <summary>Provides OpenAPI documents for the host's currently registered HTTP endpoints.</summary>
 public sealed class GXOpenApiModule : GXAmiModuleBase
 {
+
+    /// <summary>Loads and caches the SVG asset embedded from the module's assets directory.</summary>
+    private static readonly Lazy<string> _icon = new(() =>
+    {
+        using var stream = typeof(GXOpenApiModule).Assembly.GetManifestResourceStream("Gurux.AMI.OpenApi.assets.OpenApi.svg")
+            ?? throw new System.Resources.MissingManifestResourceException();
+        using var reader = new System.IO.StreamReader(stream);
+        return reader.ReadToEnd();
+    });
+
     /// <inheritdoc />
     public override string Id => "Gurux.AMI.OpenApi";
+
     /// <inheritdoc />
     public override string Name => Properties.Resources.OpenAPI;
+
     /// <inheritdoc />
     public override string Description => Properties.Resources.GeneratesAPIDocumentationFromActiveAMIEndpoints;
 
     /// <inheritdoc />
-    public override string Icon => Properties.Resources.OpenApiIcon;
+    public override string Icon => _icon.Value;
+
     /// <inheritdoc />
     public override void Configure(AmiModuleBuilder builder)
     {

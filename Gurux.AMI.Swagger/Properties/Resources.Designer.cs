@@ -19,7 +19,7 @@ namespace Gurux.AMI.Swagger.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -70,24 +70,20 @@ namespace Gurux.AMI.Swagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open Swagger in a new tab..
+        /// </summary>
+        internal static string OpenDocumentationInNewTab {
+            get {
+                return ResourceManager.GetString("OpenDocumentationInNewTab", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Swagger.
         /// </summary>
         internal static string Swagger {
             get {
                 return ResourceManager.GetString("Swagger", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 128 128&quot; role=&quot;img&quot; aria-label=&quot;Swagger module icon&quot;&gt;
-        ///    &lt;circle cx=&quot;64&quot; cy=&quot;64&quot; r=&quot;60&quot; fill=&quot;#38A80B&quot;/&gt;
-        ///    &lt;text x=&quot;64&quot; y=&quot;81&quot; fill=&quot;#FFFFFF&quot; font-family=&quot;Arial,DejaVu Sans,sans-serif&quot; font-size=&quot;51&quot; font-weight=&quot;bold&quot; text-anchor=&quot;middle&quot;&gt;{...}&lt;/text&gt;
-        ///&lt;/svg&gt;
-        ///.
-        /// </summary>
-        internal static string SwaggerIcon {
-            get {
-                return ResourceManager.GetString("SwaggerIcon", resourceCulture);
             }
         }
     }

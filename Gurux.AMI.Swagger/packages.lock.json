@@ -10,9 +10,9 @@
       },
       "Gurux.UI.Components": {
         "type": "Direct",
-        "requested": "[4.0.2611.1801, )",
-        "resolved": "4.0.2611.1801",
-        "contentHash": "z/TrLdarvuuLsr+S14FS7QM+hw7IEcfMgWWyby3bMVetxec5BR1b/t/a4+J8AwKYXvJA18023I6VQjddoxmMmQ==",
+        "requested": "[4.0.2612.701, )",
+        "resolved": "4.0.2612.701",
+        "contentHash": "+Z1O0avc2s8ueZsgLrCZA3wVYVEgSghSxr1ip5uCAsdjdWhgGV+R97bR7gRCleCSob0JNFr8Gw5Ckq1eFA8tug==",
         "dependencies": {
           "System.ServiceModel.Syndication": "11.0.0"
         }

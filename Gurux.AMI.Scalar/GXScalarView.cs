@@ -26,10 +26,11 @@
 // --------------------------------------------------------------------------
 
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Rendering;
 
 namespace Gurux.AMI.Scalar;
 
-/// <summary>Opens the module's Scalar UI using a full page navigation.</summary>
+/// <summary>Displays a link that opens the module's Scalar UI in a new browser tab.</summary>
 public sealed class GXScalarView : ComponentBase
 {
     /// <summary>Browser navigation supplied by the UI host.</summary>
@@ -37,11 +38,14 @@ public sealed class GXScalarView : ComponentBase
     public NavigationManager Navigation { get; set; } = default!;
 
     /// <inheritdoc />
-    protected override void OnAfterRender(bool firstRender)
+    protected override void BuildRenderTree(RenderTreeBuilder builder)
     {
-        if (firstRender)
-        {
-            Navigation.NavigateTo("/scalar", forceLoad: true);
-        }
+        builder.OpenElement(0, "a");
+        builder.AddAttribute(1, "href", "/scalar");
+        builder.AddAttribute(2, "target", "_blank");
+        builder.AddAttribute(3, "rel", "noopener noreferrer");
+        builder.AddContent(4, Properties.Resources.ResourceManager.GetString(
+            "OpenDocumentationInNewTab", System.Globalization.CultureInfo.CurrentUICulture));
+        builder.CloseElement();
     }
 }
