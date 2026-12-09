@@ -4,26 +4,29 @@
     "net10.0": {
       "Gurux.DLMS.AMI.Module": {
         "type": "Direct",
-        "requested": "[5.0.2611.1101, )",
-        "resolved": "5.0.2611.1101",
-        "contentHash": "rIRYcHJiQVN0+DUZie+s7ZEzov9siju4kn17BQ/1L/Jk3An8FVVEp5Bp4OTuZR4CIbuMk6VbmKa04kj9SfVphA=="
+        "requested": "[5.0.2612.901, )",
+        "resolved": "5.0.2612.901",
+        "contentHash": "Opw5vp6CsHpcPbHSsLczLk0fUVr+ri6B3n213MU9fkWTf60URbYWhRii4cX4jrkN+iwI4DQIv6iSqD3lxXhItg==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection": "11.0.1"
+        }
       },
       "Gurux.DLMS.AMI.Shared": {
         "type": "Direct",
-        "requested": "[4.1.2611.901, )",
-        "resolved": "4.1.2611.901",
-        "contentHash": "AE2D74sAdV6lmpw2UY5Y6GpIuRlXXfKNnqOUWytRiSkU9OeKniexoQdFiGad2Jwc2YsMVWecWDpy8z+X19SsyA==",
+        "requested": "[4.1.2612.902, )",
+        "resolved": "4.1.2612.902",
+        "contentHash": "nZFnfq1+jRB1XY9Ews7FIe5wl3RH6br0YVzvwb6ftsYUOGLjQ+kzYQ/iORapGO9/hOTGqkVarHnzMkBzH0kk9w==",
         "dependencies": {
-          "Gurux.Service.Common": "3.0.2610.2601"
+          "Gurux.Service.Common": "3.0.2611.501"
         }
       },
       "Gurux.UI.Components": {
         "type": "Direct",
-        "requested": "[4.0.2612.701, )",
-        "resolved": "4.0.2612.701",
-        "contentHash": "+Z1O0avc2s8ueZsgLrCZA3wVYVEgSghSxr1ip5uCAsdjdWhgGV+R97bR7gRCleCSob0JNFr8Gw5Ckq1eFA8tug==",
+        "requested": "[4.0.2612.901, )",
+        "resolved": "4.0.2612.901",
+        "contentHash": "a0sJ4bw0FlIhuvnEpR7ya7K9UAimxLdYzFV/xGGQW2wC1SIYMJq03joLsxR0J5AwkfBzJFL1KVwBzNRg78VDvA==",
         "dependencies": {
-          "System.ServiceModel.Syndication": "11.0.0"
+          "System.ServiceModel.Syndication": "11.0.1"
         }
       },
       "Microsoft.OpenApi": {
@@ -34,13 +37,26 @@
       },
       "Gurux.Service.Common": {
         "type": "Transitive",
-        "resolved": "3.0.2610.2601",
-        "contentHash": "YPqWkXl7WunV3cdIvSk4KjwsB29eG/8FO1VYO50CbAzNZZNe9dBHjUKQumNDp87h6N+bfiP1ybTMMOKwxNHxgg=="
+        "resolved": "3.0.2611.501",
+        "contentHash": "mp7uQ633g1qAmD740hrF46xDARKCby4b+A6v8NJ07m5Bd+wIceu45mKmfep7adU9uFcHfDCXbRyIJss/BDhetA=="
+      },
+      "Microsoft.Extensions.DependencyInjection": {
+        "type": "Transitive",
+        "resolved": "11.0.1",
+        "contentHash": "jP60yZEsYAVbGHSGHF8oi/QBdDo+X1D0iH21/19Wv5BcUxhCILwjNS3qMAn+IDLiAceN9wXCvBx1VWUaT6Z4YQ==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.1"
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "Transitive",
+        "resolved": "11.0.1",
+        "contentHash": "mvuQFlzKlwR+g6igrL1So6G1IpOCDwbAHe46fMoynN1nE9G9QS8v6AZYiefkUYS0wq91kr69AgMufn0MuvvDig=="
       },
       "System.ServiceModel.Syndication": {
         "type": "Transitive",
-        "resolved": "11.0.0",
-        "contentHash": "RnkcaURU+HnI0abs8UPA5BPf7xzjeXNX8JYUDm82jFd+fhf7BisngGiRrKET/QCN/OZ10fy+28jblXceM5o+EA=="
+        "resolved": "11.0.1",
+        "contentHash": "xEo0rfUha2deEwzoUANUUUN+/4DvEhLC3/C3H7mm3SKysqjmhv3YACejBbQg7n4hhv0Io95bsWIHk8qH36Td+Q=="
       }
     }
   }
