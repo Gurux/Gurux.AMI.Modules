@@ -1,0 +1,159 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@page "/module/device-importer"
+@namespace Gurux.AMI.Device.Importer
+@using Gurux.UI.Components
+@using Gurux.UI.Components.Tab
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Policy = "device.add")]
+@attribute [Authorize(Policy = "device.view")]
+
+@if (HelpActive)
+{
+    <CascadingValue TValue="string" Name="@Gurux.UI.Components.Help.GXHelpContext.ScopeName" Value="@((string)null!)" IsFixed="true">
+        <Gurux.UI.Components.Help.GXHelpContext Topic="module:Gurux.AMI.Device.Importer:view" />
+    </CascadingValue>
+}
+
+<GXTabControl @ref="_tabs" InitialTab="0">
+    <GXTabPage Text="@JobText("ImportTab")">
+        <fieldset disabled="@(_importing || _loading)">
+            <label>@Properties.Resources.DeviceTemplate</label>
+            <GXDropdownSearch TValue="Guid?" class="form-control" Id="DeviceImporterTemplate"
+                              Value="@Settings.DefaultDeviceTemplate" ValueChanged="DeviceTemplateChanged"
+                              Formatter="FormatTemplate" ItemsProvider="GetTemplates" RememberValue="false"
+                              MaxItems="SelectorItemLimit" ShowItemsWhenEmpty="true" placeholder="@Properties.Resources.SelectDeviceTemplate"
+                              Disabled="@(_importing || _loading)" />
+            <label>@Properties.Resources.BatchSize</label>
+            <select class="form-select" @bind="Settings.BatchSize" @bind:after="InvalidatePreview">
+                @foreach (var count in new[] { 10, 50, 100, 500, 1000 })
+                {
+                    <option value="@count">@count</option>
+                }
+            </select>
+            <div class="form-group mb-2">
+                <GXInputSwitch TValue="bool" Text="@Properties.Resources.SerialNumber"
+                               @bind-Value="_serialNumber" @bind-Value:after="InvalidatePreview"
+                               Disabled="@(_importing || _loading)" />
+            </div>
+            <div class="form-group mb-2">
+                <GXInputSwitch TValue="bool" Text="@Properties.Resources.MeterEstablishesTheConnection"
+                               @bind-Value="_autoConnect" @bind-Value:after="InvalidatePreview"
+                               Disabled="@(_importing || _loading)" />
+            </div>
+            <div class="form-group mb-2">
+                <GXInputSwitch TValue="bool" Text="@Properties.Resources.UpdateAccessibleExistingDevicesByName"
+                               @bind-Value="_updateExisting" @bind-Value:after="InvalidatePreview"
+                               Disabled="@(_importing || _loading)" />
+            </div>
+            <div class="form-group mb-2">
+                <label for="DeviceImporterGroup">@Properties.Resources.ExistingBatchGroupOptional</label>
+                <GXDropdownSearch TValue="Guid?" class="form-control" Id="DeviceImporterGroup"
+                                  Value="@Settings.ExistingDeviceGroup" ValueChanged="DeviceGroupChanged"
+                                  Formatter="FormatGroup" ItemsProvider="GetGroups" RememberValue="false"
+                                  MaxItems="SelectorItemLimit" ShowItemsWhenEmpty="true" NullText="@Properties.Resources.NoExistingGroup"
+                                  Disabled="@(_importing || _loading)" />
+            </div>
+            <label>@Properties.Resources.NewBatchGroupNameOptional</label>
+            <input class="form-control" disabled="@(Settings.ExistingDeviceGroup != null)" @bind="Settings.BatchName" @bind:after="InvalidatePreview" />
+            <p>@Properties.Resources.ColumnsDeviceNameHostPortOptionalSerialNumberOptionalServer</p>
+            <GXFileSelector TType="byte[]" Filter=".txt,.csv" MaxFileSize="@(10 * 1024 * 1024)"
+                            Disabled="@(_importing || _loading)" OnLoading="ReadFileStarted" OnLoaded="ReadFile" />
+            <textarea class="form-control" rows="12" @bind="Text" @bind:after="InvalidatePreview"></textarea>
+            <p>@JobText("ConfirmImportInstructions")</p>
+            <button class="btn btn-secondary" @onclick="Preview">@Properties.Resources.PreviewImport</button>
+            <button class="btn btn-primary" disabled="@(!CanConfirmImport)" @onclick="Import">@(_hasAttemptedImport ? Properties.Resources.ResumeImport : Properties.Resources.ConfirmImport)</button>
+        </fieldset>
+        <p>@Properties.Resources.CheckpointInstructions</p>
+        <button class="btn btn-secondary" disabled="@(_importing || _loading || !CanSaveCheckpoint)" @onclick="DownloadCheckpoint">@Properties.Resources.SaveCheckpoint</button>
+        <label>@Properties.Resources.LoadCheckpoint</label>
+        <GXFileSelector TType="byte[]" Filter=".json" MaxFileSize="@(10 * 1024 * 1024)"
+                        Disabled="@(_importing || _loading)" OnLoaded="RestoreCheckpoint" />
+        @if (_report.Count > 0)
+        {
+            <button class="btn btn-secondary" disabled="@(_importing || _loading)" @onclick="DownloadReport">@Properties.Resources.DownloadReport</button>
+        }
+    </GXTabPage>
+    <GXTabPage Text="@JobText("PreviewTab")">
+        <p>@Properties.Resources.AccessAndExistingDevicesAreCheckedAgainWhenImporting</p>
+        @if (_previewDevices != null)
+        {
+            <p>@string.Format(System.Globalization.CultureInfo.CurrentCulture, Properties.Resources.DevicesNewToUpdate, _preview.Count, _preview.Count(d => !d.Update), _preview.Count(d => d.Update))</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <button type="button" class="btn btn-secondary" disabled="@(_previewPage == 0)" @onclick="PreviousPreviewPage">@Properties.Resources.ResourceManager.GetString("PreviewPreviousPage")</button>
+                <span>@string.Format(System.Globalization.CultureInfo.CurrentCulture, Properties.Resources.ResourceManager.GetString("PreviewPageInfo")!, _previewPage + 1, PreviewPageCount)</span>
+                <button type="button" class="btn btn-secondary" disabled="@(_previewPage + 1 >= PreviewPageCount)" @onclick="NextPreviewPage">@Properties.Resources.ResourceManager.GetString("PreviewNextPage")</button>
+            </div>
+            <div style="max-height: 24rem; overflow: auto;">
+                <table class="table">
+                    <thead><tr><th>@Properties.Resources.Device</th><th>@Properties.Resources.Action</th><th>@Properties.Resources.ExistingDeviceID</th></tr></thead>
+                    <tbody>
+                        @foreach (var row in PreviewPageRows)
+                        {
+                            <tr><td>@row.Name</td><td>@(row.Update ? Properties.Resources.Update : Properties.Resources.Create)</td><td>@(row.Update ? row.Id.ToString() : "")</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p>@JobText("PreviewTabEmpty")</p>
+        }
+    </GXTabPage>
+    <GXTabPage Text="@JobText("BackgroundImportJobs")">
+        <section aria-label="@JobText("BackgroundImportJobs")">
+            <h3>@JobText("BackgroundImportJobs")</h3>
+            <p>@JobText("BackgroundImportInstructions")</p>
+            <button type="button" class="btn btn-secondary" disabled="@_refreshingJobs" @onclick="RefreshJobs">@JobText("BackgroundImportRefresh")</button>
+            @foreach (var job in _jobs)
+            {
+                <div class="border rounded p-2 my-2" @key="job.JobId">
+                    <div>@job.Created.ToLocalTime().ToString("g") — @job.JobId</div>
+                    <div role="status">@JobStatus(job)</div>
+                    @if (job.ErrorKey != null)
+                    {
+                        <p>@JobText(job.ErrorKey)</p>
+                    }
+                    @if (JobActive(job))
+                    {
+                        <button type="button" class="btn btn-secondary" @onclick="() => CancelJob(job)">@Properties.Resources.Cancel</button>
+                    }
+                    <button type="button" class="btn btn-secondary" @onclick="() => DownloadJobReport(job)">@Properties.Resources.DownloadReport</button>
+                </div>
+            }
+        </section>
+    </GXTabPage>
+</GXTabControl>
+@if (_importing)
+{
+    <button class="btn btn-secondary" @onclick="Cancel">@Properties.Resources.Cancel</button>
+}
+<p role="status">@_status</p>

@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ImportBatchIsRequired" xml:space="preserve">
+    <value>Import batch is required.</value>
+  </data>
+  <data name="AnAuthenticatedUserIdentifierIsRequired" xml:space="preserve">
+    <value>An authenticated user identifier is required.</value>
+  </data>
+  <data name="DeviceImportFailed" xml:space="preserve">
+    <value>Device import failed</value>
+  </data>
+  <data name="InvalidImportJSON" xml:space="preserve">
+    <value>Invalid import JSON.</value>
+  </data>
+  <data name="InvalidImportRequest" xml:space="preserve">
+    <value>Invalid import request.</value>
+  </data>
+  <data name="DeviceImportFailedCheckTheDeviceListBeforeRetrying" xml:space="preserve">
+    <value>Device import failed. Check the device list before retrying.</value>
+  </data>
+  <data name="CheckingImport" xml:space="preserve">
+    <value>Checking import</value>
+  </data>
+  <data name="BatchSizeMustBeBetween1And1000" xml:space="preserve">
+    <value>Batch size must be between 1 and 1000.</value>
+  </data>
+  <data name="SelectAnExistingGroupOrEnterANewGroupName" xml:space="preserve">
+    <value>Select an existing group or enter a new group name.</value>
+  </data>
+  <data name="SelectADeviceTemplate" xml:space="preserve">
+    <value>Select a device template.</value>
+  </data>
+  <data name="TheServerReturnedAnIncompletePreview" xml:space="preserve">
+    <value>The server returned an incomplete preview.</value>
+  </data>
+  <data name="ImportSettingsChangedPreviewTheImportAgain" xml:space="preserve">
+    <value>Import settings changed while checking. Confirm the import again to check the updated input.</value>
+  </data>
+  <data name="PreviewReadyReviewTheDevicesAndConfirmImport" xml:space="preserve">
+    <value>Preview ready. Review the devices and confirm import.</value>
+  </data>
+  <data name="PreviewCancelledNoDevicesWereWritten" xml:space="preserve">
+    <value>Preview cancelled. No devices were written.</value>
+  </data>
+  <data name="PreviewFailedNoDevicesWereWritten" xml:space="preserve">
+    <value>Preview failed. No devices were written.</value>
+  </data>
+  <data name="GroupCreationMayHaveCompletedLoadAndSelectTheExisting" xml:space="preserve">
+    <value>Group creation may have completed. Search for and select the existing group, then preview again.</value>
+  </data>
+  <data name="TheServerReturnedAnInvalidGroupID" xml:space="preserve">
+    <value>The server returned an invalid group ID.</value>
+  </data>
+  <data name="ImportSettingsChangedAfterGroupCreationPreviewAgain" xml:space="preserve">
+    <value>Import settings changed after group creation. Review the selected group and confirm the import again.</value>
+  </data>
+  <data name="ImportingDevices" xml:space="preserve">
+    <value>Importing devices</value>
+  </data>
+  <data name="PreviewTheUnchangedImportBeforeConfirming" xml:space="preserve">
+    <value>Preview the unchanged import before confirming.</value>
+  </data>
+  <data name="ImportSettingsChangedPreviewAgain" xml:space="preserve">
+    <value>Import settings changed. Confirm the import again to check the updated input.</value>
+  </data>
+  <data name="TheServerReturnedAnIncompleteWriteReceiptRetryWithThe" xml:space="preserve">
+    <value>The server returned an incomplete write receipt. Retry with the same preview.</value>
+  </data>
+  <data name="ImportedDevices" xml:space="preserve">
+    <value>Imported {0}/{1} devices.</value>
+  </data>
+  <data name="ImportCancelledDevicesConfirmedResumeUsesTheSameBatchTokens" xml:space="preserve">
+    <value>Import cancelled. {0} devices confirmed. Resume uses the same batch tokens; check the device list if an outcome remains uncertain.</value>
+  </data>
+  <data name="ConfirmedDevicesResumeRetriesTheCurrentBatchWithItsExisting" xml:space="preserve">
+    <value>Confirmed devices: {0}. Resume retries the current batch with its existing token. Conflicts require review and a new preview.</value>
+  </data>
+  <data name="GroupCreationMayHaveCompletedLoadAndSelectAnExisting" xml:space="preserve">
+    <value>Group creation may have completed. Search for and select the existing group, then preview again before retrying.</value>
+  </data>
+  <data name="DeviceImporter" xml:space="preserve">
+    <value>Device Importer</value>
+  </data>
+  <data name="ImportMetersFromCSVOrTextUsingADeviceTemplate" xml:space="preserve">
+    <value>Import meters from CSV or text using a device template.</value>
+  </data>
+  <data name="LineInvalidQuotedCSVField" xml:space="preserve">
+    <value>Line {0}: invalid quoted CSV field.</value>
+  </data>
+  <data name="TheDeviceTemplateContainsInvalidSettings" xml:space="preserve">
+    <value>The device template contains invalid settings.</value>
+  </data>
+  <data name="LineExpectedColumnsAndADeviceName" xml:space="preserve">
+    <value>Line {0}: expected {1} columns and a device name.</value>
+  </data>
+  <data name="LineDuplicateDeviceName" xml:space="preserve">
+    <value>Line {0}: duplicate device name '{1}'.</value>
+  </data>
+  <data name="LineInvalidHostOrPort" xml:space="preserve">
+    <value>Line {0}: invalid host or port.</value>
+  </data>
+  <data name="LineInvalidSerialNumber" xml:space="preserve">
+    <value>Line {0}: invalid serial number.</value>
+  </data>
+  <data name="NoDevicesToImport" xml:space="preserve">
+    <value>No devices to import.</value>
+  </data>
+  <data name="TooManyActivePreviewsTryAgainAfterExistingPreviewsExpire" xml:space="preserve">
+    <value>Too many active previews. Try again after existing previews expire.</value>
+  </data>
+  <data name="PreviewExpiredOrUnavailableReviewExistingDevicesAndPreviewAgain" xml:space="preserve">
+    <value>Preview expired or unavailable. Review existing devices and preview again.</value>
+  </data>
+  <data name="ImportInputChangedOrPreviewExpiredPreviewAgainBeforeImporting" xml:space="preserve">
+    <value>Import input changed or preview expired. Preview again before importing.</value>
+  </data>
+  <data name="ThePreviousWriteOutcomeIsUncertainCheckDevicesAndGroups" xml:space="preserve">
+    <value>The previous write outcome is uncertain. Check devices and groups before creating a new preview.</value>
+  </data>
+  <data name="InvalidSecuritySuiteOrPhysicalAddress" xml:space="preserve">
+    <value>Invalid security suite or physical address.</value>
+  </data>
+  <data name="DeviceActionsChangedSincePreviewPreviewAgainBeforeImporting" xml:space="preserve">
+    <value>Device actions changed since preview. Preview again before importing.</value>
+  </data>
+  <data name="ImportBatchMustContain1To1000Devices" xml:space="preserve">
+    <value>Import batch must contain 1 to 1000 devices.</value>
+  </data>
+  <data name="EachDeviceMustHaveAName" xml:space="preserve">
+    <value>Each device must have a name.</value>
+  </data>
+  <data name="DuplicateDeviceName" xml:space="preserve">
+    <value>Duplicate device name '{0}'.</value>
+  </data>
+  <data name="DeviceSelectADeviceTemplate" xml:space="preserve">
+    <value>Device '{0}': select a device template.</value>
+  </data>
+  <data name="DeviceSettingsAreRequired" xml:space="preserve">
+    <value>Device '{0}': settings are required.</value>
+  </data>
+  <data name="DeviceInvalidDeviceSettings" xml:space="preserve">
+    <value>Device '{0}': invalid device settings.</value>
+  </data>
+  <data name="EachGroupMustHaveAnExistingGroupID" xml:space="preserve">
+    <value>Each group must have an existing group ID.</value>
+  </data>
+  <data name="PreviewingAndImportingDevicesRequiresDeviceViewAccess" xml:space="preserve">
+    <value>Previewing and importing devices requires device.view access.</value>
+  </data>
+  <data name="UpdatingExistingDevicesRequiresDeviceEditAndDeviceViewAccess" xml:space="preserve">
+    <value>Updating existing devices requires device.edit and device.view access.</value>
+  </data>
+  <data name="MoreThanOneAccessibleDeviceHasTheRequestedName" xml:space="preserve">
+    <value>More than one accessible device has the requested name.</value>
+  </data>
+  <data name="AnAccessibleDeviceAlreadyHasThisNameEnableUpdatingOr" xml:space="preserve">
+    <value>An accessible device already has this name. Enable updating or change the name and preview again.</value>
+  </data>
+  <data name="TheDeviceIDDoesNotMatchTheAccessibleDeviceName" xml:space="preserve">
+    <value>The device ID does not match the accessible device name.</value>
+  </data>
+  <data name="TheExpectedDeviceIsNoLongerAccessibleUnderThisName" xml:space="preserve">
+    <value>The expected device is no longer accessible under this name. Preview again.</value>
+  </data>
+  <data name="DevicesNewToUpdate" xml:space="preserve">
+    <value>{0} devices: {1} new, {2} to update.</value>
+  </data>
+  <data name="ResumeImport" xml:space="preserve">
+    <value>Submit or retry import</value>
+  </data>
+  <data name="ConfirmImport" xml:space="preserve">
+    <value>Confirm import</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="DeviceTemplateFilter" xml:space="preserve">
+    <value>Device template filter</value>
+  </data>
+  <data name="SearchTemplates" xml:space="preserve">
+    <value>Search templates</value>
+  </data>
+  <data name="DeviceTemplate" xml:space="preserve">
+    <value>Device template</value>
+  </data>
+  <data name="SelectDeviceTemplate" xml:space="preserve">
+    <value>Select device template</value>
+  </data>
+  <data name="BatchSize" xml:space="preserve">
+    <value>Batch size</value>
+  </data>
+  <data name="ExistingBatchGroupOptional" xml:space="preserve">
+    <value>Existing batch group (optional)</value>
+  </data>
+  <data name="LoadAccessibleGroups" xml:space="preserve">
+    <value>Load accessible groups</value>
+  </data>
+  <data name="NoExistingGroup" xml:space="preserve">
+    <value>No existing group</value>
+  </data>
+  <data name="NewBatchGroupNameOptional" xml:space="preserve">
+    <value>New batch group name (optional)</value>
+  </data>
+  <data name="ColumnsDeviceNameHostPortOptionalSerialNumberOptionalServer" xml:space="preserve">
+    <value>Columns: device name; host; port; serial number when enabled; server system title for pre-established secure connections; optional client system title; optional authentication key; optional block cipher key. Omit host and port when the meter establishes the connection. Missing or blank optional security fields use template values. Lines starting with # are comments.</value>
+  </data>
+  <data name="PreviewImport" xml:space="preserve">
+    <value>Preview import</value>
+  </data>
+  <data name="AccessAndExistingDevicesAreCheckedAgainWhenImporting" xml:space="preserve">
+    <value>Access and existing devices are checked again when importing.</value>
+  </data>
+  <data name="Device" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="ExistingDeviceID" xml:space="preserve">
+    <value>Existing device ID</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SerialNumber" xml:space="preserve">
+    <value>Serial number</value>
+  </data>
+  <data name="MeterEstablishesTheConnection" xml:space="preserve">
+    <value>Meter establishes the connection</value>
+  </data>
+  <data name="UpdateAccessibleExistingDevicesByName" xml:space="preserve">
+    <value>Update accessible existing devices by name</value>
+  </data>
+  <data name="LineServerSystemTitleMustContainBytes" xml:space="preserve">
+    <value>Line {0}: server system title must contain {1} bytes.</value>
+  </data>
+  <data name="LineClientSystemTitleMustContainBytes" xml:space="preserve">
+    <value>Line {0}: client system title must contain {1} bytes.</value>
+  </data>
+  <data name="LineAuthenticationKeyMustContainBytes" xml:space="preserve">
+    <value>Line {0}: authentication key must contain {1} bytes.</value>
+  </data>
+  <data name="LineBlockCipherKeyMustContainBytes" xml:space="preserve">
+    <value>Line {0}: block cipher key must contain {1} bytes.</value>
+  </data>
+  <data name="ClientSystemTitleMustContainBytes" xml:space="preserve">
+    <value>Client system title must contain {0} bytes.</value>
+  </data>
+  <data name="ServerSystemTitleMustContainBytes" xml:space="preserve">
+    <value>Server system title must contain {0} bytes.</value>
+  </data>
+  <data name="AuthenticationKeyMustContainBytes" xml:space="preserve">
+    <value>Authentication key must contain {0} bytes.</value>
+  </data>
+  <data name="BlockCipherKeyMustContainBytes" xml:space="preserve">
+    <value>Block cipher key must contain {0} bytes.</value>
+  </data>
+  <data name="DedicatedKeyMustContainBytes" xml:space="preserve">
+    <value>Dedicated key must contain {0} bytes.</value>
+  </data>
+  <data name="CheckpointRequiresExistingGroup" xml:space="preserve">
+    <value>To save a checkpoint, use an existing group or omit group creation, and complete the preview first.</value>
+  </data>
+  <data name="InvalidCheckpoint" xml:space="preserve">
+    <value>The checkpoint does not match the original input and current template. Load the original input and try again.</value>
+  </data>
+  <data name="CheckpointLoaded" xml:space="preserve">
+    <value>Checkpoint loaded. Confirm the import to submit its batches to the server. Saved batch receipts are verified during execution.</value>
+  </data>
+  <data name="SaveCheckpoint" xml:space="preserve">
+    <value>Save checkpoint</value>
+  </data>
+  <data name="LoadCheckpoint" xml:space="preserve">
+    <value>Load checkpoint after loading the original device input</value>
+  </data>
+  <data name="DownloadReport" xml:space="preserve">
+    <value>Download import report</value>
+  </data>
+  <data name="CheckpointInstructions" xml:space="preserve">
+    <value>Accepted server imports recover automatically after a restart. To save an unsubmitted preview, use an existing group or omit group creation and save a checkpoint. Restoring it requires the original input. Checkpoints and reports contain no device settings or security keys.</value>
+  </data>
+  <data name="ReportDeviceId" xml:space="preserve">
+    <value>Device ID</value>
+  </data>
+  <data name="ReportStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ReportConfirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="ReportUncertain" xml:space="preserve">
+    <value>Uncertain — verify or retry with the same checkpoint</value>
+  </data>
+  <data name="ReportPending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="CheckpointTooLarge" xml:space="preserve">
+    <value>The checkpoint exceeds the 10 MiB limit. Use smaller input files when checkpoint recovery is required.</value>
+  </data>
+  <data name="ImportRequiresAddAndView" xml:space="preserve"><value>Previewing and importing devices requires device.add and device.view access.</value></data>
+  <data name="PreviewPreviousPage" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="PreviewNextPage" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="PreviewPageInfo" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="ImportRequestTooLarge" xml:space="preserve"><value>The import request exceeds the 16 MiB limit. Use smaller batches.</value></data>
+  <data name="ImportGroupLimitExceeded" xml:space="preserve"><value>An import batch can contain at most {0} groups.</value></data>
+  <data name="ImportDeviceNameTooLong" xml:space="preserve"><value>Each device name must contain at most {0} characters.</value></data>
+  <data name="ImportMediaTypeTooLong" xml:space="preserve"><value>Each device media type must contain at most {0} characters.</value></data>
+  <data name="ImportDeviceSettingsTooLong" xml:space="preserve"><value>Each device settings value must contain at most {0} characters.</value></data>
+  <data name="ImportMediaSettingsTooLong" xml:space="preserve"><value>Each device media settings value must contain at most {0} characters.</value></data>
+  <data name="BackgroundImportLimits" xml:space="preserve">
+    <value>An import can contain at most 10,000 devices in 100 batches. Each request must fit within 16 MiB.</value>
+  </data>
+  <data name="BackgroundImportChanged" xml:space="preserve">
+    <value>This import identifier has already been used with different input. Preview the import again.</value>
+  </data>
+  <data name="BackgroundImportQueueFull" xml:space="preserve">
+    <value>You already have 20 active imports. Wait for an import to finish or cancel one before starting another.</value>
+  </data>
+  <data name="BackgroundImportMissing" xml:space="preserve">
+    <value>The import was not found or its report retention period has expired.</value>
+  </data>
+  <data name="BackgroundImportAccessDenied" xml:space="preserve">
+    <value>The account is unavailable or its current permissions no longer allow this import.</value>
+  </data>
+  <data name="BackgroundImportExpired" xml:space="preserve">
+    <value>The import exceeded its seven-day execution lifetime. Download the partial report before preparing a new import.</value>
+  </data>
+  <data name="BackgroundImportFailed" xml:space="preserve">
+    <value>The import could not continue. Check the report for saved devices before preparing a new import.</value>
+  </data>
+  <data name="BackgroundImportSubmitting" xml:space="preserve">
+    <value>Submitting the import to the server</value>
+  </data>
+  <data name="BackgroundImportAccepted" xml:space="preserve">
+    <value>Import {0} has been accepted by the server. You can leave this page; processing continues in the background.</value>
+  </data>
+  <data name="BackgroundImportSubmissionUncertain" xml:space="preserve">
+    <value>Acceptance could not be confirmed. Refresh the server import list first. Retrying unchanged input uses the same import identifier.</value>
+  </data>
+  <data name="BackgroundImportProgress" xml:space="preserve">
+    <value>{0}: {1} of {2} devices saved.</value>
+  </data>
+  <data name="BackgroundImportStateQueued" xml:space="preserve">
+    <value>Queued</value>
+  </data>
+  <data name="BackgroundImportStateRunning" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="BackgroundImportStateCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="BackgroundImportStateFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="BackgroundImportStateCancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="BackgroundImportJobs" xml:space="preserve">
+    <value>Server imports</value>
+  </data>
+  <data name="BackgroundImportInstructions" xml:space="preserve">
+    <value>Accepted imports continue after leaving this page or restarting the server. Cancellation stops further batches and keeps saved devices. Reports are retained for seven days after completion.</value>
+  </data>
+  <data name="BackgroundImportRefresh" xml:space="preserve">
+    <value>Refresh imports</value>
+  </data>
+  <data name="ConfirmImportInstructions" xml:space="preserve">
+    <value>Preview import is optional. Confirm import checks all devices before submitting the import to the server.</value>
+  </data>
+  <data name="BackgroundImportNotSubmitted" xml:space="preserve">
+    <value>The import was not submitted. Correct the reported errors and confirm the import again.</value>
+  </data>
+  <data name="BackgroundImportSubmissionCancelled" xml:space="preserve">
+    <value>The import was cancelled before submission. No import job was started.</value>
+  </data>
+  <data name="BackgroundImportRetryChanged" xml:space="preserve">
+    <value>The previous submission may have been accepted. Refresh Server imports and verify its outcome before changing the import.</value>
+  </data>
+  <data name="ImportTab" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="PreviewTab" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="PreviewTabEmpty" xml:space="preserve">
+    <value>Select Preview import on the Import tab to review the proposed devices. Preview is optional when confirming an import.</value>
+  </data>
+</root>

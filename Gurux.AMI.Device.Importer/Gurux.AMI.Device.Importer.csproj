@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.0.1-local</Version>
+    <Version Condition="'$(AmiModuleReleaseVersion)' != ''">$(AmiModuleReleaseVersion)</Version>
+    <PackageId>Gurux.AMI.Device.Importer</PackageId>
+    <AmiModuleCompatibilityMetadata>true</AmiModuleCompatibilityMetadata>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Gurux.DLMS.AMI.Module" Version="5.0.2612.901" />
+    <PackageReference Include="Gurux.DLMS.AMI.Http" Version="4.1.2612.901" />
+    <PackageReference Include="Gurux.DLMS.AMI.Services" Version="4.1.2612.1001" />
+    <PackageReference Include="Gurux.DLMS.AMI.Shared" Version="4.1.2612.902" />
+    <PackageReference Include="Gurux.UI.Components" Version="4.0.2612.902" />
+    <PackageReference Include="Gurux.Net" Version="9.0.2612.1001" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties/Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Update="Properties/Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Help/*.md" LogicalName="$(AssemblyName).Help.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- These media libraries are provided by Gurux.Client. Register all names so
+       the shared publish pipeline also removes stale files and resource satellites. -->
+  <Target Name="DeviceImporterResolveHostMediaAssemblies" BeforeTargets="AmiResolveHostProvidedAssemblies" Condition="'$(AmiModuleExcludeHostAssemblies)' == 'true'">
+    <ItemGroup>
+      <_DeviceImporterHostMediaAssembly Include="Gurux.Net;Gurux.Serial;Gurux.Terminal" />
+      <_AmiModuleHostFile Include="@(_DeviceImporterHostMediaAssembly->'%(Identity).dll');@(_DeviceImporterHostMediaAssembly->'%(Identity).pdb');@(_DeviceImporterHostMediaAssembly->'%(Identity).xml');@(_DeviceImporterHostMediaAssembly->'%(Identity).resources.dll')" />
+    </ItemGroup>
+  </Target>
+  <Target Name="ZipPublish" AfterTargets="Publish">
+    <MakeDir Directories="$(AMIModuleArchiveDirectory)" />
+    <ZipDirectory SourceDirectory="$(PublishDir)" DestinationFile="$(AMIModuleArchiveDirectory)/$(PackageId)-$(Version).zip" Overwrite="true" />
+  </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="assets/DeviceImporter.svg" LogicalName="$(AssemblyName).assets.DeviceImporter.svg" />
+    <None Update="assets/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
