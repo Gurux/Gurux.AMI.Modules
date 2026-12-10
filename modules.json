@@ -1,5 +1,16 @@
 {
     "modules": {
+        "Gurux.AMI.Device.Importer": {
+            "project": "Gurux.AMI.Device.Importer/Gurux.AMI.Device.Importer.csproj",
+            "changelogPaths": [
+                "Gurux.AMI.Device.Importer",
+                "Directory.Build.props",
+                "Directory.Build.targets",
+                "NuGet.Config",
+                "scripts/Gurux.AMI.Module.Metadata"
+            ],
+            "assets": {}
+        },
         "Gurux.AMI.SMTP": {
             "project": "Gurux.AMI.SMTP/Gurux.AMI.SMTP.csproj",
             "changelogPaths": [
@@ -14,8 +25,7 @@
                 "defaultCulture": "en",
                 "ownerVersionRange": "[4.1.2610.3001,4.2.0)"
             },
-            "assets": {
-            }
+            "assets": {}
         },
         "Gurux.AMI.OpenApi": {
             "project": "Gurux.AMI.OpenApi/Gurux.AMI.OpenApi.csproj",
@@ -31,8 +41,7 @@
                 "defaultCulture": "en",
                 "ownerVersionRange": "[4.1.2610.3001,4.2.0)"
             },
-            "assets": {
-            }
+            "assets": {}
         },
         "Gurux.AMI.Swagger": {
             "project": "Gurux.AMI.Swagger/Gurux.AMI.Swagger.csproj",
@@ -48,8 +57,7 @@
                 "defaultCulture": "en",
                 "ownerVersionRange": "[4.1.2610.3001,4.2.0)"
             },
-            "assets": {
-            }
+            "assets": {}
         },
         "Gurux.AMI.Scalar": {
             "project": "Gurux.AMI.Scalar/Gurux.AMI.Scalar.csproj",
@@ -65,8 +73,7 @@
                 "defaultCulture": "en",
                 "ownerVersionRange": "[4.1.2610.3001,4.2.0)"
             },
-            "assets": {
-            }
+            "assets": {}
         }
     }
 }
