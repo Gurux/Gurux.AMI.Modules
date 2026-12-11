@@ -230,6 +230,34 @@ public partial class DeviceImporterExtension : IDisposable
         _templates.SingleOrDefault(t => t.Id == Settings.DefaultDeviceTemplate)?.Settings,
         Settings.BatchSize, Settings.BatchName, Settings.ExistingDeviceGroup, _serialNumber, _autoConnect, _updateExisting);
 
+    /// <summary>Updates the batch size using a native change event and discards the previous preview.</summary>
+    /// <param name="args">The selected batch size supplied by the browser.</param>
+    private void BatchSizeChanged(ChangeEventArgs args)
+    {
+        if (int.TryParse(args.Value?.ToString(), System.Globalization.NumberStyles.Integer,
+            System.Globalization.CultureInfo.InvariantCulture, out var batchSize))
+        {
+            Settings.BatchSize = batchSize;
+            InvalidatePreview();
+        }
+    }
+
+    /// <summary>Updates the optional new group name and discards the previous preview.</summary>
+    /// <param name="args">The group name entered in the browser.</param>
+    private void BatchNameChanged(ChangeEventArgs args)
+    {
+        Settings.BatchName = args.Value?.ToString();
+        InvalidatePreview();
+    }
+
+    /// <summary>Updates the device input and discards the previous preview.</summary>
+    /// <param name="args">The delimited device text entered in the browser.</param>
+    private void TextChanged(ChangeEventArgs args)
+    {
+        Text = args.Value?.ToString() ?? "";
+        InvalidatePreview();
+    }
+
     /// <summary>Discards device previews, pending batch tokens, and confirmed counters after an input change or completion.</summary>
     private void InvalidatePreview()
     {

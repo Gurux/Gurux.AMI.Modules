@@ -52,7 +52,7 @@
                               MaxItems="SelectorItemLimit" ShowItemsWhenEmpty="true" placeholder="@Properties.Resources.SelectDeviceTemplate"
                               Disabled="@(_importing || _loading)" />
             <label>@Properties.Resources.BatchSize</label>
-            <select class="form-select" @bind="Settings.BatchSize" @bind:after="InvalidatePreview">
+            <select class="form-select" value="@Settings.BatchSize" @onchange="BatchSizeChanged">
                 @foreach (var count in new[] { 10, 50, 100, 500, 1000 })
                 {
                     <option value="@count">@count</option>
@@ -82,11 +82,11 @@
                                   Disabled="@(_importing || _loading)" />
             </div>
             <label>@Properties.Resources.NewBatchGroupNameOptional</label>
-            <input class="form-control" disabled="@(Settings.ExistingDeviceGroup != null)" @bind="Settings.BatchName" @bind:after="InvalidatePreview" />
+            <input class="form-control" disabled="@(Settings.ExistingDeviceGroup != null)" value="@Settings.BatchName" @onchange="BatchNameChanged" />
             <p>@Properties.Resources.ColumnsDeviceNameHostPortOptionalSerialNumberOptionalServer</p>
             <GXFileSelector TType="byte[]" Filter=".txt,.csv" MaxFileSize="@(10 * 1024 * 1024)"
                             Disabled="@(_importing || _loading)" OnLoading="ReadFileStarted" OnLoaded="ReadFile" />
-            <textarea class="form-control" rows="12" @bind="Text" @bind:after="InvalidatePreview"></textarea>
+            <textarea class="form-control" rows="12" value="@Text" @onchange="TextChanged"></textarea>
             <p>@JobText("ConfirmImportInstructions")</p>
             <button class="btn btn-secondary" @onclick="Preview">@Properties.Resources.PreviewImport</button>
             <button class="btn btn-primary" disabled="@(!CanConfirmImport)" @onclick="Import">@(_hasAttemptedImport ? Properties.Resources.ResumeImport : Properties.Resources.ConfirmImport)</button>
