@@ -1,0 +1,245 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@using System.Globalization
+@using Gurux.UI.Components
+@using Gurux.UI.Components.Table
+@using Gurux.UI.Components.ContextMenu
+@using Resources = Gurux.DLMS.AMI.Flag.Properties.Resources
+@inject HttpClient Http
+@implements IDisposable
+
+<PageTitle>@Resources.DirectoryTitle</PageTitle>
+<h1>@Resources.DirectoryTitle</h1>
+<p>@Resources.ScheduledExplanation</p>
+@if (_error != null && _dialogItem == null)
+{
+    <p class="text-danger" role="alert">@_error</p>
+}
+@if (_message != null)
+{
+    <p role="status">@_message</p>
+}
+<button type="button" class="btn btn-link" disabled="@(_busy || _dialogItem != null)" @onclick="CheckManuallyAsync">(@Resources.CheckManually)</button>
+@if (_view != null)
+{
+    <dl class="mt-3">
+        <dt>@Resources.FlagIds</dt><dd>@_view.Entries.Count</dd>
+        <dt>@Resources.LastAttempt</dt><dd>@FormatTime(_view.LastAttempt)</dd>
+        <dt>@Resources.LastSuccess</dt><dd>@FormatTime(_view.LastSuccess)</dd>
+    </dl>
+    @if (_view.LastError != null)
+    {
+        <p class="text-danger" role="alert">@string.Format(CultureInfo.CurrentCulture, Resources.RefreshFailed, _view.LastError)</p>
+    }
+    @if (_view.Entries.Count == 0)
+    {
+        <p>@Resources.EmptyDirectory</p>
+    }
+    else
+    {
+        <p>@Resources.DefaultExplanation</p>
+        <label class="form-check mb-3">
+            <input id="multiple-only" class="form-check-input" type="checkbox" @bind="_multipleOnly" @bind:after="ApplyFilters" />
+            @Resources.MultipleOnly
+        </label>
+        <GXTable TItem="FlagGroup" @ref="_table" @bind-CurrentPage="_page" Context="group"
+                 ItemsProvider="GetItems" PageSize="50" ShowRemoved="false" ShowAllUsers="false"
+                 CanEdit="false" Menu="false" OnSearch="ApplyFilters" SortChanged="_ => _page = 0" id="flag-groups">
+            <FilterContent>
+                <GXFh Id="FlagId"><input id="flag-filter" type="search" class="form-control" aria-label="@Resources.FlagId" placeholder="@Resources.FlagId" @bind="_flagFilter" @bind:event="oninput" @bind:after="ApplyFilters" /></GXFh>
+                <GXFh Id="Name">
+                    <div class="row g-2">
+                        <div class="col"><input id="name-filter" type="search" class="form-control" aria-label="@Resources.Manufacturer" placeholder="@Resources.Manufacturer" @bind="_nameFilter" @bind:event="oninput" @bind:after="ApplyFilters" /></div>
+                        <div class="col"><input id="address-filter" type="search" class="form-control" aria-label="@Resources.Address" placeholder="@Resources.Address" @bind="_addressFilter" @bind:event="oninput" @bind:after="ApplyFilters" /></div>
+                        <div class="col"><input id="country-filter" type="search" class="form-control" aria-label="@Resources.CountryRegion" placeholder="@Resources.CountryRegion" @bind="_countryFilter" @bind:event="oninput" @bind:after="ApplyFilters" /></div>
+                        <div class="col"><input id="status-filter" type="search" class="form-control" aria-label="@Resources.Status" placeholder="@Resources.Status" @bind="_statusFilter" @bind:event="oninput" @bind:after="ApplyFilters" /></div>
+                    </div>
+                </GXFh>
+            </FilterContent>
+            <HeaderContent>
+                <GXTh Name="FlagId" Target="@group">@Resources.FlagId</GXTh>
+                <GXTh TItem="FlagGroup" Name="Name">@Resources.Manufacturer</GXTh>
+            </HeaderContent>
+            <ItemContent>
+                <GXTd Id="FlagId">
+                    <button type="button" class="btn btn-link p-0" data-expand="@group.FlagId"
+                            aria-expanded="@(IsExpanded(group) ? "true" : "false")" aria-controls="@("flag-details-" + group.FlagId)"
+                            @onclick="() => ToggleGroup(group)">
+                        <span aria-hidden="true">@(IsExpanded(group) ? "▼" : "▶")</span> @group.FlagId
+                    </button>
+                </GXTd>
+                <GXTd Id="Name">
+                    <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                        <strong>@DefaultFor(group).Name</strong>
+                        <span class="badge bg-secondary">@string.Format(CultureInfo.CurrentCulture, group.Manufacturers.Count == 1 ? Resources.OneManufacturer : Resources.ManufacturerCount, group.Manufacturers.Count)</span>
+                        <span>@string.Format(CultureInfo.CurrentCulture, group.AdministratorSelected ? Resources.AdminDefault : Resources.AutomaticDefault, group.FlagId)</span>
+                    </div>
+                    @if (IsExpanded(group))
+                    {
+                        <div id="@("flag-details-" + group.FlagId)" @onclick:stopPropagation="true">
+                            <GXTable TItem="FlagManufacturer" @key="group" @bind-Active="_active" Context="manufacturer"
+                                     ItemsProvider="request => GetManufacturers(group, request)" ShowAllData="true" Total="false"
+                                     ShowRemoved="false" ShowAllUsers="false" Filter="false" CanEdit="false"
+                                     id="@("flag-manufacturers-" + group.FlagId)">
+                                <MenuContent>
+                                    @if (!_busy && _dialogItem == null)
+                                    {
+                                        <GXContextMenuItem Text="@Resources.Edit" Id="edit" Policy="module.edit" OnClick="Edit" />
+                                        <GXContextMenuItem Text="@Resources.Remove" Id="remove" Policy="module.edit" OnClick="Remove" />
+                                    }
+                                </MenuContent>
+                                <HeaderContent>
+                                    <GXTh TItem="FlagManufacturer" Id="Default" Name="Default">@Resources.Default</GXTh>
+                                    <GXTh Name="FlagId" Target="@manufacturer">@Resources.FlagId</GXTh>
+                                    <GXTh Name="Name" Target="@manufacturer">@Resources.Manufacturer</GXTh>
+                                    <GXTh TItem="FlagManufacturer" Id="Address" Name="Address">@Resources.Address</GXTh>
+                                    <GXTh Name="Country" Target="@manufacturer">@Resources.CountryRegion</GXTh>
+                                    <GXTh Name="Status" Target="@manufacturer">@Resources.Status</GXTh>
+                                </HeaderContent>
+                                <ItemContent>
+                                    <GXTd Id="Default">
+                                        <input type="radio" name="@("default-" + group.FlagId)" data-manufacturer="@manufacturer.Id"
+                                               aria-label="@string.Format(CultureInfo.CurrentCulture, Resources.UseManufacturerDefault, manufacturer.Name, group.FlagId)"
+                                               checked="@(group.DefaultManufacturerId == manufacturer.Id)" disabled="@(_busy || _dialogItem != null)"
+                                               @onchange="() => SelectDefaultAsync(group.FlagId, manufacturer.Id)" />
+                                        @if (group.DefaultManufacturerId == manufacturer.Id)
+                                        {
+                                            <span>@string.Format(CultureInfo.CurrentCulture, group.AdministratorSelected ? Resources.AdminDefault : Resources.AutomaticDefault, group.FlagId)</span>
+                                            @if (group.AdministratorSelected)
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-secondary" data-automatic="@group.FlagId"
+                                                        disabled="@(_busy || _dialogItem != null)" @onclick="() => SelectDefaultAsync(group.FlagId, null)">@Resources.UseAutomatic</button>
+                                            }
+                                            else if (group.Manufacturers.Count > 1)
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-primary" data-pin="@group.FlagId"
+                                                        disabled="@(_busy || _dialogItem != null)" @onclick="() => SelectDefaultAsync(group.FlagId, group.DefaultManufacturerId)">@Resources.PinDefault</button>
+                                            }
+                                        }
+                                    </GXTd>
+                                    <GXTd Id="FlagId">@manufacturer.FlagId</GXTd>
+                                    <GXTd Id="Name">@manufacturer.Name</GXTd>
+                                    <GXTd Id="Address">@manufacturer.Address1 @manufacturer.Address2<br />@manufacturer.PostalCode @manufacturer.City @manufacturer.CountryRegion</GXTd>
+                                    <GXTd Id="Country">@manufacturer.Country<br />@manufacturer.Region</GXTd>
+                                    <GXTd Id="Status">@manufacturer.Status</GXTd>
+                                </ItemContent>
+                            </GXTable>
+                        </div>
+                    }
+                </GXTd>
+            </ItemContent>
+        </GXTable>
+    }
+}
+@if (_dialogItem != null)
+{
+    <GXDialog Title="@(_removing ? Resources.RemoveManufacturer : Resources.EditManufacturer)" Save="false" ManageFocus="true"
+              OnOk="ConfirmAsync" OnCancel="CloseDialog" OkButtonTitle="@(_busy ? string.Empty : _removing ? Resources.Remove : Resources.Save)"
+              CancelButtonTitle="@Resources.Cancel">
+        @if (_error != null)
+        {
+            <p class="text-danger" role="alert">@_error</p>
+        }
+        @if (_removing)
+        {
+            <p>@Resources.RemoveExplanation</p>
+            <dl>
+                <dt>@Resources.FlagId</dt><dd>@_dialogItem.FlagId</dd>
+                <dt>@Resources.Manufacturer</dt><dd>@_dialogItem.Name</dd>
+                <dt>@Resources.Address1</dt><dd>@_dialogItem.Address1</dd>
+                <dt>@Resources.Address2</dt><dd>@_dialogItem.Address2</dd>
+                <dt>@Resources.PostalCode</dt><dd>@_dialogItem.PostalCode</dd>
+                <dt>@Resources.City</dt><dd>@_dialogItem.City</dd>
+                <dt>@Resources.CountryRegion</dt><dd>@_dialogItem.CountryRegion</dd>
+                <dt>@Resources.Country</dt><dd>@_dialogItem.Country</dd>
+                <dt>@Resources.Region</dt><dd>@_dialogItem.Region</dd>
+                <dt>@Resources.Website</dt><dd>@_dialogItem.Url</dd>
+                <dt>@Resources.Status</dt><dd>@_dialogItem.Status</dd>
+            </dl>
+        }
+        else
+        {
+            <p>@Resources.EditExplanation</p>
+            <p>@Resources.FlagId: @_dialogItem.FlagId</p>
+            <fieldset disabled="@_busy">
+                <div class="mb-2">
+                    <label for="manufacturer-name">@Resources.Manufacturer</label>
+                    <input id="manufacturer-name" class="form-control" maxlength="4096" value="@_dialogItem.Name"
+                           @oninput="e => _dialogItem = _dialogItem with { Name = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+                <div class="mb-2">
+                    <label for="manufacturer-address1">@Resources.Address1</label>
+                    <input id="manufacturer-address1" class="form-control" maxlength="4096" value="@_dialogItem.Address1"
+                           @oninput="e => _dialogItem = _dialogItem with { Address1 = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+                <div class="mb-2">
+                    <label for="manufacturer-address2">@Resources.Address2</label>
+                    <input id="manufacturer-address2" class="form-control" maxlength="4096" value="@_dialogItem.Address2"
+                           @oninput="e => _dialogItem = _dialogItem with { Address2 = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+                <div class="mb-2">
+                    <label for="manufacturer-postal-code">@Resources.PostalCode</label>
+                    <input id="manufacturer-postal-code" class="form-control" maxlength="4096" value="@_dialogItem.PostalCode"
+                           @oninput="e => _dialogItem = _dialogItem with { PostalCode = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+                <div class="mb-2">
+                    <label for="manufacturer-city">@Resources.City</label>
+                    <input id="manufacturer-city" class="form-control" maxlength="4096" value="@_dialogItem.City"
+                           @oninput="e => _dialogItem = _dialogItem with { City = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+                <div class="mb-2">
+                    <label for="manufacturer-country-region">@Resources.CountryRegion</label>
+                    <input id="manufacturer-country-region" class="form-control" maxlength="4096" value="@_dialogItem.CountryRegion"
+                           @oninput="e => _dialogItem = _dialogItem with { CountryRegion = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+                <div class="mb-2">
+                    <label for="manufacturer-country">@Resources.Country</label>
+                    <input id="manufacturer-country" class="form-control" maxlength="4096" value="@_dialogItem.Country"
+                           @oninput="e => _dialogItem = _dialogItem with { Country = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+                <div class="mb-2">
+                    <label for="manufacturer-region">@Resources.Region</label>
+                    <input id="manufacturer-region" class="form-control" maxlength="4096" value="@_dialogItem.Region"
+                           @oninput="e => _dialogItem = _dialogItem with { Region = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+                <div class="mb-2">
+                    <label for="manufacturer-url">@Resources.Website</label>
+                    <input id="manufacturer-url" class="form-control" maxlength="4096" value="@_dialogItem.Url"
+                           @oninput="e => _dialogItem = _dialogItem with { Url = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+                <div class="mb-2">
+                    <label for="manufacturer-status">@Resources.Status</label>
+                    <input id="manufacturer-status" class="form-control" maxlength="4096" value="@_dialogItem.Status"
+                           @oninput="e => _dialogItem = _dialogItem with { Status = e.Value?.ToString() ?? string.Empty }" />
+                </div>
+            </fieldset>
+        }
+    </GXDialog>
+}

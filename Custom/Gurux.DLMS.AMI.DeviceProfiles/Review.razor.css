@@ -1,0 +1,8 @@
+.profile-review { padding: 1rem; max-width: 90rem; }
+table { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #aaa; overflow-wrap: anywhere; }
+button { margin: .25rem; padding: .4rem .7rem; }
+label, textarea { display: block; }
+textarea { width: 100%; min-height: 5rem; }
+pre { max-height: 32rem; overflow: auto; padding: 1rem; border: 1px solid #aaa; }
+[role=alert] { color: #a02222; }

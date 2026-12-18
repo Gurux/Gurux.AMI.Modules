@@ -1,0 +1,122 @@
+@*
+--------------------------------------------------------------------------
+Gurux Ltd
+
+Copyright (c) Gurux Ltd.
+
+This file is part of Gurux Device Framework.
+
+Commit: $Format:%H$
+Date:   $Format:%cI$
+
+This software is available under either of the following licenses:
+
+1. GNU General Public License, version 2 only (GPL-2.0-only).
+   See the LICENSE file included with this distribution.
+
+2. A commercial license granted by Gurux Ltd under a separate written
+   agreement. Use under this option requires a valid commercial license
+   and is governed by the terms of that agreement.
+
+If you have not obtained a commercial license from Gurux Ltd,
+use of this software is governed by GPL-2.0-only.
+
+Commercial licensing: https://www.gurux.fi/
+
+SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+--------------------------------------------------------------------------
+*@
+
+@using System.Globalization
+@using Resources = Gurux.AMI.ScriptManagement.Properties.ReviewResources
+@inject HttpClient Http
+@inject NavigationManager Navigation
+@implements IDisposable
+
+<PageTitle>@Resources.Title</PageTitle>
+<h1>@Resources.Title</h1>
+<p>@Resources.Explanation</p>
+<p><a href="@Navigation.ToAbsoluteUri(Endpoint + "submit")">@Resources.ShareableForm</a></p>
+@if (_error != null)
+{
+    <p role="alert" class="text-danger">@_error</p>
+}
+@if (_message != null)
+{
+    <p role="status">@_message</p>
+}
+<GXMenuControl @key="(_busy, _active?.Id)">
+    <ChildContent>
+        <GXMenuEntry Text="@Resources.Refresh" Id="refresh" ReadOnly="@_busy" OnClick="RefreshAsync" />
+        <AuthorizeView Policy="module.edit" Context="reviewer">
+            <Authorized>
+                <GXMenuEntry Text="@Resources.Approve" Id="approve" Policy="module.edit" ReadOnly="@ReviewDisabled" OnClick="ApproveAsync" />
+                <GXMenuEntry Text="@Resources.Reject" Id="reject" Policy="module.edit" ReadOnly="@ReviewDisabled" OnClick="RejectAsync" />
+            </Authorized>
+        </AuthorizeView>
+    </ChildContent>
+</GXMenuControl>
+@if (_busy)
+{
+    <button type="button" class="btn btn-secondary" @onclick="Cancel">@Resources.Cancel</button>
+}
+<label for="script-search">@Resources.Search</label>
+<input id="script-search" type="search" maxlength="256" @bind="_search" @bind:event="oninput" @bind:after="ApplySearch" />
+<GXTable TItem="ScriptProposal" @key="_tableVersion" @bind-Active="_active" @bind-Active:after="SelectActiveAsync" @ref="_table" @bind-CurrentPage="_page" PageSize="_pageSize" PageSizeChanged="SetPageSize" Context="proposal" ItemsProvider="GetItems"
+         ShowRemoved="false" ShowAllUsers="false" Filter="false" ShowAllData="false" CanEdit="false">
+    <MenuContent>
+        @if (!ReviewDisabled)
+        {
+            <GXContextMenuItem Text="@Resources.Approve" Id="approve" Policy="module.edit" OnClick="ApproveAsync" />
+            <GXContextMenuItem Text="@Resources.Reject" Id="reject" Policy="module.edit" OnClick="RejectAsync" />
+        }
+    </MenuContent>
+    <HeaderContent>
+        <th>@Resources.Name</th><th>@Resources.Submitter</th><th>@Resources.Submitted</th><th>@Resources.Kind</th><th>@Resources.BaseVersion</th><th>@Resources.Status</th>
+    </HeaderContent>
+    <ItemContent>
+        <td>@proposal.ScriptId (@proposal.FileName)</td><td>@proposal.SubmitterName</td><td>@proposal.SubmittedAt.ToLocalTime()</td>
+        <td>@KindLabel(proposal.Kind)</td><td>@proposal.BaseVersion</td><td>@StatusLabel(proposal.Status)</td>
+    </ItemContent>
+</GXTable>
+@if (_loaded && _totalCount == 0)
+{
+    <p>@Resources.NoSubmissions</p>
+}
+@if (_preview != null && _preview.Id == _active?.Id)
+{
+    <h2>@string.Format(CultureInfo.CurrentCulture, Resources.Preview, _preview.FileName)</h2>
+    <p>@_preview.Description</p>
+    <p>@string.Format(CultureInfo.CurrentCulture, Resources.Metadata, _preview.Author, _preview.License, _preview.AmiVersionRange)</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>@_preview.Source</code></pre>
+}
+<h2>@Resources.SubmitTitle</h2>
+<EditForm Model="_submission" OnValidSubmit="SubmitAsync">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <fieldset disabled="@_busy">
+        <div class="form-group">
+            <label for="script-existing">@Resources.Existing</label>
+            <select id="script-existing" class="form-select" value="@_selectedId" @onchange="SelectPublished">
+                <option value="">@Resources.New</option>
+                @foreach (var item in _catalog)
+                {
+                    <option value="@item.Id">@item.Id (@item.Version)</option>
+                }
+            </select>
+        </div>
+        <div class="form-group"><label for="script-id">@Resources.ScriptId</label><InputText id="script-id" class="form-control" @bind-Value="_submission.ScriptId" readonly="@(_selectedId.Length != 0)" /></div>
+        @if (_submission.BaseVersion != null)
+        {
+            <p>@string.Format(CultureInfo.CurrentCulture, Resources.UpdateVersion, _submission.BaseVersion)</p>
+        }
+        <div class="form-group"><label for="script-filename">@Resources.FileName</label><InputText id="script-filename" class="form-control" @bind-Value="_submission.FileName" /></div>
+        <div class="form-group"><label for="script-description">@Resources.Description</label><InputTextArea id="script-description" class="form-control" @bind-Value="_submission.Description" /></div>
+        <div class="form-group"><label for="script-author">@Resources.Author</label><InputText id="script-author" class="form-control" @bind-Value="_submission.Author" /></div>
+        <div class="form-group"><label for="script-license">@Resources.License</label><InputText id="script-license" class="form-control" @bind-Value="_submission.License" /></div>
+        <div class="form-group"><label for="script-ami">@Resources.AmiRange</label><InputText id="script-ami" class="form-control" @bind-Value="_submission.AmiVersionRange" /></div>
+        <div class="form-group"><label for="script-source">@Resources.Source</label><InputTextArea id="script-source" rows="16" class="form-control font-monospace" @bind-Value="_submission.Source" /></div>
+        <button type="submit" class="btn btn-primary">@Resources.Submit</button>
+    </fieldset>
+</EditForm>
+

@@ -1,0 +1,9 @@
+# Script review HTTP/schema recovery
+
+Historical record: superseded by the host storage implementation. Current storage uses IGXAmiModuleStorage and IGXAmiAtomicOperation exclusively, with no legacy data import or module-owned schema preparation.
+
+Browser failure: a dynamically loaded module directly called MediaTypeHeaderValue.MediaType, which was absent in the deployed host runtime. Use raw Content-Type header values and preserve bounded, encoded HTTP problem details in table errors. An emitted-metadata regression rejects get_MediaType references in the compiled module.
+
+Server defect reproduced locally: an empty legacy queue marked migration complete before creating its owned submission and receipt tables. First-use preparation now creates missing tables before reading/migrating legacy state. Existing tables are not replaced. MetadataJson is unbounded text rather than invalid MySQL VARCHAR(65536); MySQL/MariaDB preparation widens only that column to LONGTEXT, preserving charset, collation and nullability. Failure leaves migration retryable. Storage failures are logged on the server while HTTP responses remain generic.
+
+Verification: 69 component/repository/endpoint tests pass. First-use regression failed with missing GXScriptSubmission before the fix. Live disposable local MySQL 8.4 and MariaDB 11.4 checks passed for first-use table creation, repeated schema preparation, a 72438-byte metadata record, paging and receipt round-trip. No production database was accessed or changed. The actual production 503 cause and deployed trimmed browser remain to be confirmed after updating the module.

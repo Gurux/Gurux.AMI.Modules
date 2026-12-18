@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DirectoryTitle" xml:space="preserve"><value>FLAG ID directory</value></data>
+  <data name="DirectoryDescription" xml:space="preserve"><value>DLMS FLAG ID manufacturer directory with administrator-selected defaults.</value></data>
+  <data name="ScheduledExplanation" xml:space="preserve"><value>Manufacturer information synchronized by the module&apos;s configured cron schedule.</value></data>
+  <data name="CheckManually" xml:space="preserve"><value>Check manually</value></data>
+  <data name="FlagIds" xml:space="preserve"><value>FLAG IDs</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>Last refresh attempt</value></data>
+  <data name="LastSuccess" xml:space="preserve"><value>Last successful refresh</value></data>
+  <data name="RefreshFailed" xml:space="preserve"><value>Last refresh failed: {0}</value></data>
+  <data name="EmptyDirectory" xml:space="preserve"><value>The directory is empty. Select Check manually to load manufacturers now, or configure a cron schedule for this module in AMI.</value></data>
+  <data name="DefaultExplanation" xml:space="preserve"><value>Clients receive the selected default. Automatic selection uses the most complete record. Your saved selection takes priority during future updates.</value></data>
+  <data name="Default" xml:space="preserve"><value>Default</value></data>
+  <data name="FlagId" xml:space="preserve"><value>FLAG ID</value></data>
+  <data name="Manufacturer" xml:space="preserve"><value>Manufacturer</value></data>
+  <data name="Address" xml:space="preserve"><value>Address</value></data>
+  <data name="CountryRegion" xml:space="preserve"><value>Country / region</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="AdminDefault" xml:space="preserve"><value>{0} — Administrator default</value></data>
+  <data name="AutomaticDefault" xml:space="preserve"><value>{0} — Automatic default</value></data>
+  <data name="UseAutomatic" xml:space="preserve"><value>Use automatic selection</value></data>
+  <data name="PinDefault" xml:space="preserve"><value>Set default</value></data>
+  <data name="UseManufacturerDefault" xml:space="preserve"><value>Use {0} as default for {1}</value></data>
+  <data name="Never" xml:space="preserve"><value>Never</value></data>
+  <data name="DefaultSaved" xml:space="preserve"><value>Default selection saved for {0}.</value></data>
+  <data name="EmptyResponse" xml:space="preserve"><value>The directory returned an empty response.</value></data>
+  <data name="NotInitialized" xml:space="preserve"><value>FLAG directory is not initialized yet.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>FLAG ID was not found.</value></data>
+  <data name="InvalidSelection" xml:space="preserve"><value>Select a manufacturer belonging to this FLAG ID.</value></data>
+  <data name="DownloadTimedOut" xml:space="preserve"><value>FLAG directory download timed out.</value></data>
+  <data name="ResponseTooLarge" xml:space="preserve"><value>The FLAG directory response is too large.</value></data>
+  <data name="MissingManufacturers" xml:space="preserve"><value>The FLAG directory contains no valid manufacturer list.</value></data>
+  <data name="IncompleteResponse" xml:space="preserve"><value>The FLAG directory response is incomplete.</value></data>
+  <data name="MissingName" xml:space="preserve"><value>A FLAG directory manufacturer has no name.</value></data>
+  <data name="InvalidFlag" xml:space="preserve"><value>FLAG ID must contain three letters A-Z.</value></data>
+  <data name="ExceededSize" xml:space="preserve"><value>The response exceeds the allowed size.</value></data>
+  <data name="InvalidRecord" xml:space="preserve"><value>Invalid manufacturer record.</value></data>
+  <data name="InvalidField" xml:space="preserve"><value>Invalid manufacturer field: {0}.</value></data>
+  <data name="UseJson" xml:space="preserve"><value>Use application/json.</value></data>
+  <data name="DefaultTooLarge" xml:space="preserve"><value>Default selection is too large.</value></data>
+  <data name="SupplyManufacturer" xml:space="preserve"><value>Supply manufacturerId, or null to restore automatic selection.</value></data>
+  <data name="InvalidJson" xml:space="preserve"><value>Invalid JSON request.</value></data>
+  <data name="StorageUnavailable" xml:space="preserve"><value>FLAG directory storage is temporarily unavailable.</value></data>
+  <data name="ManufacturerTooLarge" xml:space="preserve"><value>Manufacturer details are too large.</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="EditManufacturer" xml:space="preserve"><value>Edit manufacturer</value></data>
+  <data name="RemoveManufacturer" xml:space="preserve"><value>Remove manufacturer</value></data>
+  <data name="EditExplanation" xml:space="preserve"><value>These local changes are preserved during future directory updates.</value></data>
+  <data name="RemoveExplanation" xml:space="preserve"><value>Remove this manufacturer? It will be hidden from the directory and client lookups, and future downloads will not restore it.</value></data>
+  <data name="ManufacturerSaved" xml:space="preserve"><value>Manufacturer changes saved.</value></data>
+  <data name="ManufacturerRemoved" xml:space="preserve"><value>Manufacturer removed.</value></data>
+  <data name="Address1" xml:space="preserve"><value>Address line 1</value></data>
+  <data name="Address2" xml:space="preserve"><value>Address line 2</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>Postal code</value></data>
+  <data name="City" xml:space="preserve"><value>City</value></data>
+  <data name="Country" xml:space="preserve"><value>Country</value></data>
+  <data name="Region" xml:space="preserve"><value>Region</value></data>
+  <data name="Website" xml:space="preserve"><value>Website</value></data>
+  <data name="MultipleOnly" xml:space="preserve"><value>Only FLAG IDs with multiple manufacturers</value></data>
+  <data name="OneManufacturer" xml:space="preserve"><value>1 manufacturer</value></data>
+  <data name="ManufacturerCount" xml:space="preserve"><value>{0} manufacturers</value></data>
+  <data name="LookupQueryRequired" xml:space="preserve"><value>Supply exactly one FLAG ID or manufacturer name.</value></data>
+  <data name="LookupNameInvalid" xml:space="preserve"><value>Supply a manufacturer name containing between 1 and 4096 characters.</value></data>
+  <data name="LookupNotFound" xml:space="preserve"><value>No manufacturer matches the supplied FLAG ID or name.</value></data>
+</root>

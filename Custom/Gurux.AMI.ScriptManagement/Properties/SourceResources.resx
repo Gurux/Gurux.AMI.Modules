@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PrivateDirectoryRequired" xml:space="preserve"><value>Script sources require an absolute private directory outside web content.</value></data>
+  <data name="SourceInvalid" xml:space="preserve"><value>The script source must be valid UTF-8 without NUL characters and contain at most 64 KiB.</value></data>
+  <data name="SourceConflict" xml:space="preserve"><value>The existing script source differs from the submitted source and cannot be replaced.</value></data>
+  <data name="SourceIntegrityFailed" xml:space="preserve"><value>The script source failed its integrity check.</value></data>
+  <data name="SourceStorageFailed" xml:space="preserve"><value>The private script source could not be accessed.</value></data>
+  <data name="SourceLocationInvalid" xml:space="preserve"><value>The script storage location must not contain filesystem links.</value></data>
+</root>

@@ -1,0 +1,100 @@
+@*
+--------------------------------------------------------------------------
+Gurux Ltd
+
+Copyright (c) Gurux Ltd.
+
+This file is part of Gurux Device Framework.
+
+Commit: $Format:%H$
+Date:   $Format:%cI$
+
+This software is available under either of the following licenses:
+
+1. GNU General Public License, version 2 only (GPL-2.0-only).
+   See the LICENSE file included with this distribution.
+
+2. A commercial license granted by Gurux Ltd under a separate written
+   agreement. Use under this option requires a valid commercial license
+   and is governed by the terms of that agreement.
+
+If you have not obtained a commercial license from Gurux Ltd,
+use of this software is governed by GPL-2.0-only.
+
+Commercial licensing: https://www.gurux.fi/
+
+SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+--------------------------------------------------------------------------
+*@
+
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Web
+@using Gurux.UI.Components
+@using Gurux.UI.Components.Table
+@using Resources = Gurux.DLMS.AMI.DeviceProfiles.Properties.ReviewResources
+@inject HttpClient Http
+@implements IDisposable
+
+<PageTitle>@Resources.Title</PageTitle>
+<section class="profile-review">
+    <h1>@Resources.Title</h1>
+    <p>@Resources.Explanation</p>
+    @if (_error is not null)
+    {
+        <p role="alert">@_error</p>
+    }
+    <button type="button" disabled="@_busy" @onclick="RefreshAsync">@Resources.Refresh</button>
+    <label for="profile-search">@Resources.Search</label>
+    <input id="profile-search" type="search" maxlength="256" @bind="_search" @bind:event="oninput" @bind:after="ApplySearch" />
+    <GXTable TItem="ProfileSubmission" @ref="_table" @bind-CurrentPage="_page"
+             PageSize="_pageSize" PageSizeChanged="SetPageSize" ItemsProvider="GetItemsAsync" Context="item"
+             ShowRemoved="false" ShowAllUsers="false" ShowAllData="false" CanEdit="false" Menu="false" Filter="false" id="profile-submissions">
+        <HeaderContent>
+            <GXTh TItem="ProfileSubmission" Id="Profile">@Resources.Profile</GXTh>
+            <GXTh TItem="ProfileSubmission" Id="Received">@Resources.Received</GXTh>
+            <GXTh TItem="ProfileSubmission" Id="Status">@Resources.Status</GXTh>
+            <GXTh TItem="ProfileSubmission" Id="Review">@Resources.Review</GXTh>
+        </HeaderContent>
+        <ItemContent>
+            <GXTd Id="Profile">@item.Profile.RepositoryPath</GXTd>
+            <GXTd Id="Received">@item.SubmittedAt.UtcDateTime.ToString("g", CultureInfo.CurrentCulture)</GXTd>
+            <GXTd Id="Status">@Status(item.State)</GXTd>
+            <GXTd Id="Review"><button type="button" disabled="@_busy" @onclick="() => SelectAsync(item.Id)">@Resources.Review</button></GXTd>
+        </ItemContent>
+    </GXTable>
+    @if (_loaded && _totalCount == 0)
+    {
+        <p>@Resources.NoSubmissions</p>
+    }
+    @if (_selected is { } selected)
+    {
+        <h2>@selected.Profile.Manufacturer @selected.Profile.Model</h2>
+        <p>@selected.Profile.RepositoryPath</p>
+        <p>@selected.Profile.Description</p>
+        <p>@Resources.Sha256 <code>@selected.Profile.Sha256</code></p>
+        <details open><summary>@Resources.SanitizedSource</summary><pre>@selected.Profile.Gxc</pre></details>
+        @if (selected.Reviewer is not null)
+        {
+            <p>@string.Format(CultureInfo.CurrentCulture, Resources.ReviewedBy, selected.Reviewer, selected.ReviewNote)</p>
+        }
+        @if (selected.State == ProfileSubmissionState.Pending)
+        {
+            <label>@Resources.ReviewNote<textarea @bind="_note" maxlength="1000" disabled="@_busy"></textarea></label>
+            <button type="button" disabled="@_busy" @onclick="() => DecideAsync(true)">@Resources.Approve</button>
+            <button type="button" disabled="@(_busy || string.IsNullOrWhiteSpace(_note))" @onclick="() => DecideAsync(false)">@Resources.Reject</button>
+        }
+        @if (selected.State == ProfileSubmissionState.Approved)
+        {
+            <button type="button" disabled="@_busy" @onclick="PublishAsync">@Resources.CreatePullRequest</button>
+        }
+        @if (selected.PublicationError is not null)
+        {
+            <p role="alert">@selected.PublicationError</p>
+        }
+        @if (selected.PullRequestUrl is not null)
+        {
+            <a href="@selected.PullRequestUrl" target="_blank" rel="noopener noreferrer">@Resources.ViewPullRequest</a>
+        }
+    }
+</section>
+

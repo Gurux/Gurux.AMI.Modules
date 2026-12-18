@@ -49,6 +49,9 @@ internal sealed class DeviceImportWorker : BackgroundService
     /// <inheritdoc/>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        int maximum = int.TryParse(Environment.GetEnvironmentVariable("AMI_IMPORTER_IDLE_SECONDS"),
+            out int seconds) && seconds is >= 2 and <= 60 ? seconds : 10;
+        int idleSeconds = 2;
         while (!stoppingToken.IsCancellationRequested)
         {
             bool processed = false;
@@ -69,7 +72,8 @@ internal sealed class DeviceImportWorker : BackgroundService
             }
             try
             {
-                await Task.Delay(processed ? TimeSpan.FromMilliseconds(50) : TimeSpan.FromSeconds(2), stoppingToken);
+                await Task.Delay(processed ? TimeSpan.FromMilliseconds(50) : TimeSpan.FromSeconds(idleSeconds), stoppingToken);
+                idleSeconds = processed ? 2 : Math.Min(maximum, idleSeconds * 2);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {

@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version Condition="'$(BUILD_BUILDNUMBER)' == ''">0.0.1-local</Version>
+    <Version Condition="'$(BUILD_BUILDNUMBER)' != ''">$(BUILD_BUILDNUMBER)</Version>
+    <Version Condition="'$(AmiModuleReleaseVersion)' != ''">$(AmiModuleReleaseVersion)</Version>
+    <PackageId>Gurux.AMI.ScriptManagement</PackageId>
+    <Description>Moderated AMI script submissions and GitHub catalog publication.</Description>
+    <AmiModuleCompatibilityMetadata>true</AmiModuleCompatibilityMetadata>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Gurux.DLMS.AMI.Module" Version="5.0.2612.901" />
+    <PackageReference Include="Gurux.DLMS.AMI.Services" Version="4.1.2612.902" />
+    <PackageReference Include="Gurux.Service" Version="3.0.2612.801" />
+    <PackageReference Include="Gurux.UI.Components" Version="4.0.2612.901" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="NuGet.Versioning" Version="8.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Help/*.md" LogicalName="$(AssemblyName).Help.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets/*.svg" LogicalName="$(AssemblyName).assets.%(Filename)%(Extension)" />
+    <Content Include="assets/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Update="Properties/Resources.resx">
+      <StronglyTypedLanguage>C#</StronglyTypedLanguage>
+      <StronglyTypedClassName>Resources</StronglyTypedClassName>
+      <StronglyTypedNamespace>Gurux.AMI.ScriptManagement.Properties</StronglyTypedNamespace>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Resources.Designer.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties/ReviewResources.resx">
+      <StronglyTypedLanguage>C#</StronglyTypedLanguage>
+      <StronglyTypedClassName>ReviewResources</StronglyTypedClassName>
+      <StronglyTypedNamespace>Gurux.AMI.ScriptManagement.Properties</StronglyTypedNamespace>
+      <StronglyTypedFileName>$(IntermediateOutputPath)ReviewResources.Designer.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties/SourceResources.resx">
+      <StronglyTypedLanguage>C#</StronglyTypedLanguage>
+      <StronglyTypedClassName>SourceResources</StronglyTypedClassName>
+      <StronglyTypedNamespace>Gurux.AMI.ScriptManagement.Properties</StronglyTypedNamespace>
+      <StronglyTypedFileName>$(IntermediateOutputPath)SourceResources.Designer.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties/StorageResources.resx">
+      <StronglyTypedLanguage>C#</StronglyTypedLanguage>
+      <StronglyTypedClassName>StorageResources</StronglyTypedClassName>
+      <StronglyTypedNamespace>Gurux.AMI.ScriptManagement.Properties</StronglyTypedNamespace>
+      <StronglyTypedFileName>$(IntermediateOutputPath)StorageResources.Designer.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
+    <Content Remove="Tests/**/*" />
+    <None Remove="Tests/**/*" />
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+  <Target Name="ZipPublish" AfterTargets="Publish">
+    <MakeDir Directories="$(AmiModuleArchiveDirectory)" />
+    <ZipDirectory SourceDirectory="$(PublishDir)" DestinationFile="$(AmiModuleArchiveDirectory)/$(PackageId)-$(Version).zip" Overwrite="true" />
+  </Target>
+</Project>

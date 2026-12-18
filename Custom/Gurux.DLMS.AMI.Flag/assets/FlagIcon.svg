@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-labelledby="title">
+  <title id="title">FLAG directory — manufacturer registry</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12h6V5l9 7V6l11 7v15H3Z" fill="#1976D2"/>
+    <path d="M8 19h3m5 0h3m5 0h1M8 24h3m5 0h3m5 0h1" stroke="#FFF" stroke-width="1.8"/>
+    <path d="M7 3v9m1-8h7l-2 2 2 2H8" stroke="#FFF" stroke-width="4.5"/>
+    <path d="M7 3v9m1-8h7l-2 2 2 2H8" stroke="#1976D2" stroke-width="1.8"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+--- a/Gurux.DLMS.AMI/Gurux.DLMS.AMI/Gurux.DLMS.AMI/Update/GXCatalogCompatibility.cs
++++ b/Gurux.DLMS.AMI/Gurux.DLMS.AMI/Gurux.DLMS.AMI/Update/GXCatalogCompatibility.cs
+@@ -54,4 +54,8 @@
+         var paths = ((AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES") as string)?.Split(Path.PathSeparator) ?? [])
+             .Concat(Directory.EnumerateFiles(AppContext.BaseDirectory, "*.dll"));
+-        return GXModuleCompatibility.ReadAssemblyVersions(paths.Distinct(StringComparer.OrdinalIgnoreCase));
++        // Runtime-selected paths precede application-directory fallbacks. A stale
++        // shadowed DLL must not compete with the assembly selected by the host.
++        return GXModuleCompatibility.ReadAssemblyVersions(paths
++            .Distinct(StringComparer.OrdinalIgnoreCase)
++            .DistinctBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase));
+     }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ModuleName" xml:space="preserve"><value>Device profiles</value></data>
+  <data name="ModuleDescription" xml:space="preserve"><value>Review submitted GXC meter profiles and publish approved sources to GitHub.</value></data>
+  <data name="InvalidMaxSubmissions" xml:space="preserve"><value>Configure DeviceProfiles:MaxSubmissions between 1 and 1000000.</value></data>
+  <data name="AlreadySubmitted" xml:space="preserve"><value>This profile has already been submitted.</value></data>
+  <data name="InboxFull" xml:space="preserve"><value>The submission count limit has been reached.</value></data>
+  <data name="OnlyPending" xml:space="preserve"><value>Only pending submissions can be reviewed.</value></data>
+  <data name="InvalidReview" xml:space="preserve"><value>A reviewer and a rejection reason (at most 1000 characters) are required.</value></data>
+  <data name="ApproveBeforePublishing" xml:space="preserve"><value>Approve the submission before publishing.</value></data>
+  <data name="AlreadyPublishing" xml:space="preserve"><value>This submission is already being published. Wait and refresh before retrying.</value></data>
+  <data name="PublicationFailed" xml:space="preserve"><value>GitHub publication failed. Check server credentials and repository permissions, then retry.</value></data>
+  <data name="PublicationSuperseded" xml:space="preserve"><value>This publication was superseded. Refresh the submission before retrying.</value></data>
+  <data name="SubmissionNotFound" xml:space="preserve"><value>Submission not found.</value></data>
+  <data name="InvalidMetadata" xml:space="preserve"><value>Stored submission metadata is invalid.</value></data>
+  <data name="InvalidPage" xml:space="preserve"><value>Use a nonnegative offset, a page size between 1 and 200, and a search of at most 256 characters.</value></data>
+  <data name="StorageUnavailable" xml:space="preserve"><value>Profile storage is unavailable. Check the database and private source directory, then retry.</value></data>
+</root>

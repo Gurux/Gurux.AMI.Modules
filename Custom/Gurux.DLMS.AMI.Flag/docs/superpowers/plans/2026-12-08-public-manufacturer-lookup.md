@@ -1,0 +1,8 @@
+# Anonymous manufacturer lookup
+
+Add GET manufacturers/lookup, declared AllowAnonymous and approved by the AMI administrator using the host's Anonymous access dialog. Accept exactly one flagId or name query parameter. FLAG IDs retain existing effective-default semantics. Names match exactly after Unicode compatibility, whitespace and case normalization; all matching active manufacturer records are returned. Both searches return an array of public FlagManufacturer objects. Missing/repeated/ambiguous criteria return 400, no match returns 404, and an uninitialized catalog returns 503. Existing authenticated lookup and administrator routes retain their policies.
+
+1. Add failing endpoint tests for public declaration, ID/default lookup, normalized name lookup, multiple IDs, invalid/unknown requests, unloaded state and edits/removals/failed writes.
+2. Add a normalized name index to the immutable catalog snapshot and a documented FindByName method. Reuse the source identity normalization. Register a query-validated anonymous endpoint using the existing response/error handling and localized resources.
+3. Update README and embedded overview with endpoint examples, result shape, host approval instructions and legacy allowlist compatibility.
+4. Run all module tests and rebuild the module solution. Verify CRLF, existing encodings, documentation, copyright headers and read-only review. Do not modify the AMI host repository or publish/deploy.

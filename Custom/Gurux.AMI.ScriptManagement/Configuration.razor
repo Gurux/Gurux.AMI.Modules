@@ -1,0 +1,53 @@
+@inherits GXAMIModuleSettingsBase<ScriptManagementOptions>
+@inject IGXAmiCryptoService CryptoService
+
+@if (Settings != null)
+{
+    <EditForm EditContext="@FormContext">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <div class="form-group">
+            <label for="github-user">GitHub username</label>
+            <InputText id="github-user" class="form-control" @bind-Value="Settings.GitHubUserName" />
+        </div>
+        <div class="form-group">
+            <label for="github-token">GitHub personal access token</label>
+            <InputText id="github-token" type="password" autocomplete="new-password" class="form-control" @bind-Value="_inputToken" />
+            <p>Leave blank to keep the saved token. New tokens are encrypted when saved.</p>
+        </div>
+    </EditForm>
+}
+
+@code {
+    [CascadingParameter]
+    public EditContext? ParentEditContext { get; set; }
+
+    private EditContext? _localEditContext;
+    private EditContext FormContext => ParentEditContext ??
+        (_localEditContext?.Model == Settings ? _localEditContext : _localEditContext = new EditContext(Settings));
+    private string? _inputToken;
+    private string? _savedToken;
+
+    public override void Initialize()
+    {
+        _savedToken = Settings.GitHubToken;
+        _inputToken = null;
+    }
+
+    public override Task InitializeAsync()
+    {
+        Initialize();
+        return Task.CompletedTask;
+    }
+
+    public override async Task<bool> SaveAsync()
+    {
+        if (!string.IsNullOrWhiteSpace(_inputToken))
+        {
+            _savedToken = Convert.ToBase64String(await CryptoService.EncryptAsync(_inputToken));
+            _inputToken = null;
+        }
+        Settings.GitHubToken = _savedToken;
+        return true;
+    }
+}

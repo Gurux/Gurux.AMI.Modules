@@ -4,18 +4,18 @@
     "net10.0": {
       "Gurux.DLMS.AMI.Module": {
         "type": "Direct",
-        "requested": "[5.0.2612.901, )",
-        "resolved": "5.0.2612.901",
-        "contentHash": "Opw5vp6CsHpcPbHSsLczLk0fUVr+ri6B3n213MU9fkWTf60URbYWhRii4cX4jrkN+iwI4DQIv6iSqD3lxXhItg==",
+        "requested": "[5.0.2612.1801, )",
+        "resolved": "5.0.2612.1801",
+        "contentHash": "m/iMyoQ1Nnl9xexzFGfoqqxYu/Mv6zWbWveLK+3H4W9Q6KBkhSImw8iNurpaJjsQJwzSUt/YUkHIfuwZJ7dajw==",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection": "11.0.1"
         }
       },
       "Gurux.UI.Components": {
         "type": "Direct",
-        "requested": "[4.0.2612.901, )",
-        "resolved": "4.0.2612.901",
-        "contentHash": "a0sJ4bw0FlIhuvnEpR7ya7K9UAimxLdYzFV/xGGQW2wC1SIYMJq03joLsxR0J5AwkfBzJFL1KVwBzNRg78VDvA==",
+        "requested": "[4.0.2612.1101, )",
+        "resolved": "4.0.2612.1101",
+        "contentHash": "1MPF46mLNtwkCtXfc+Q4GxUUUyzF6hhRzU1GN/zi31c0D86LXURBrc//j/E7bDqG2Tojg17k056xXYcMLkiddg==",
         "dependencies": {
           "System.ServiceModel.Syndication": "11.0.1"
         }

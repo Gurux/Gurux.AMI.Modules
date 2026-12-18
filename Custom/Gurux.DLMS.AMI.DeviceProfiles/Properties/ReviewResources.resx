@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Device profile submissions</value></data>
+  <data name="Explanation" xml:space="preserve"><value>Review sanitized GXC sources before approving publication under CC0. Creating a pull request does not merge the profile.</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Search" xml:space="preserve"><value>Search submissions</value></data>
+  <data name="Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Received" xml:space="preserve"><value>Received (UTC)</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Review" xml:space="preserve"><value>Review</value></data>
+  <data name="NoSubmissions" xml:space="preserve"><value>No submissions match the search.</value></data>
+  <data name="Sha256" xml:space="preserve"><value>SHA-256:</value></data>
+  <data name="SanitizedSource" xml:space="preserve"><value>Sanitized GXC to be published</value></data>
+  <data name="ReviewedBy" xml:space="preserve"><value>Reviewed by {0}: {1}</value></data>
+  <data name="ReviewNote" xml:space="preserve"><value>Review note (required for rejection)</value></data>
+  <data name="Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="CreatePullRequest" xml:space="preserve"><value>Create GitHub pull request</value></data>
+  <data name="ViewPullRequest" xml:space="preserve"><value>View GitHub pull request</value></data>
+  <data name="RequestFailed" xml:space="preserve"><value>The request failed. Check your access rights and server configuration, then refresh.</value></data>
+  <data name="Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="PullRequestCreated" xml:space="preserve"><value>Pull request created</value></data>
+  <data name="UnknownStatus" xml:space="preserve"><value>Unknown status</value></data>
+</root>

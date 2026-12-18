@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version Condition="'$(BUILD_BUILDNUMBER)' == ''">0.0.1-local</Version>
+    <Version Condition="'$(BUILD_BUILDNUMBER)' != ''">$(BUILD_BUILDNUMBER)</Version>
+    <Version Condition="'$(AmiModuleReleaseVersion)' != ''">$(AmiModuleReleaseVersion)</Version>
+    <PackageId>Gurux.AMI.ScriptManagement</PackageId>
+    <Description>Moderated AMI script submissions and GitHub catalog publication.</Description>
+    <AmiModuleCompatibilityMetadata>true</AmiModuleCompatibilityMetadata>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Gurux.DLMS.AMI.Module" Version="5.0.2611.1101" />
+    <PackageReference Include="Gurux.Service" Version="3.0.2611.501" />
+    <PackageReference Include="Gurux.UI.Components" Version="4.0.2612.701" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="NuGet.Versioning" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
+    <Content Remove="Tests/**/*" />
+    <None Remove="Tests/**/*" />
+    <Reference Include="Gurux.DLMS.AMI.Services">
+      <HintPath>..\..\..\Gurux.DLMS.AMI4\Gurux.DLMS.AMI.Services\obj\Debug\net10.0\ref\Gurux.DLMS.AMI.Services.dll</HintPath>
+    </Reference>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+  <Target Name="ZipPublish" AfterTargets="Publish">
+    <MakeDir Directories="$(AmiModuleArchiveDirectory)" />
+    <ZipDirectory SourceDirectory="$(PublishDir)" DestinationFile="$(AmiModuleArchiveDirectory)/$(PackageId)-$(Version).zip" Overwrite="true" />
+  </Target>
+</Project>
